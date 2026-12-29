@@ -8,7 +8,19 @@ on:
 permissions:
   contents: read
 jobs:
-  mac:
+  compilar:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run dist:mac
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+      - uses: actions/upload-artifact@v4
+        with: { name: instaladores-mac, path: 'release/*.dmg' }
+  abrir:
+    needs: compilar
     strategy:
       fail-fast: false
       matrix:
@@ -18,11 +30,8 @@ jobs:
     runs-on: ${{ matrix.equipo }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: npm ci
-      - run: npm run dist:mac
-        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+      - uses: actions/download-artifact@v4
+        with: { name: instaladores-mac, path: release }
       - name: Poner el sistema en español
         run: defaults write -g AppleLanguages '("es-MX")'
       - name: Abrir la app (${{ matrix.arch }})
@@ -30,6 +39,3 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "prueba-mac-${{ matrix.arch }}", path: /tmp/prueba-mac }
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: "instalador-mac-${{ matrix.arch }}", path: 'release/*-${{ matrix.arch }}.dmg' }
