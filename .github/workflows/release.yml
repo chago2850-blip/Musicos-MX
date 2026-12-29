@@ -46,9 +46,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci
-      - run: npm run build
-      - run: npx electron-builder --mac --publish never
+      - run: npm run dist:mac
         env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+      - name: Comprobar que la app abre
+        run: bash scripts/probar-mac.sh release/Musicos-MX-*-mac-arm64.dmg
       - name: Subir al release
         env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
         run: gh release upload "$TAG" release/*.dmg release/*-mac-*.zip --clobber

@@ -1,7 +1,7 @@
 {
   "name": "musicos-mx",
   "productName": "Músicos MX",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Estación de trabajo de audio digital (DAW) libre y multiplataforma con inteligencia artificial local",
   "main": "electron/main.js",
   "license": "GPL-3.0-or-later",
@@ -30,7 +30,7 @@
     "build:pdf": "node scripts/build-manual.mjs --pdf",
     "dist:linux": "npm run build && electron-builder --linux --publish never",
     "dist:win": "npm run build && electron-builder --win --publish never",
-    "dist:mac": "npm run build && electron-builder --mac --publish never",
+    "dist:mac": "npm run build && electron-builder --mac --publish never -c.productName=\"Musicos MX\"",
     "android": "npm run build && bash android/build-apk.sh",
     "serve": "node scripts/build.mjs && cd dist && python3 -m http.server 8080"
   },
@@ -122,7 +122,14 @@
       "identity": "-",
       "hardenedRuntime": false,
       "artifactName": "Musicos-MX-${version}-mac-${arch}.${ext}",
+      "extraResources": [
+        {
+          "from": "build/mac-nombres",
+          "to": "."
+        }
+      ],
       "extendInfo": {
+        "LSHasLocalizedDisplayName": true,
         "NSMicrophoneUsageDescription": "Músicos MX necesita el micrófono para grabar audio.",
         "CFBundleDocumentTypes": [
           {

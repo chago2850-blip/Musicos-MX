@@ -18,7 +18,7 @@ import { fmtBars, fmtMinSec, fmtSamples, fmtTimecode, uid, clamp, dbToGain, TRAC
 import { KEYS, SCALES } from './ai/ai.js';
 import { installFeatures } from './features.js';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.1';
 
 class App {
   constructor() {

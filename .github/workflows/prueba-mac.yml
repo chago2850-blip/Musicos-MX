@@ -1,0 +1,29 @@
+# Músicos MX — compila la versión de macOS, la instala y comprueba que abre (no publica nada)
+name: Prueba macOS
+on:
+  pull_request:
+  push:
+    branches: ['arreglo-mac-**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run dist:mac
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+      - name: Poner el sistema en español
+        run: defaults write -g AppleLanguages '("es-MX")'
+      - name: Abrir la app (Apple Silicon)
+        run: bash scripts/probar-mac.sh release/Musicos-MX-*-mac-arm64.dmg /tmp/prueba-mac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: prueba-mac, path: /tmp/prueba-mac }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: instaladores-mac, path: 'release/*.dmg' }

@@ -1,6 +1,6 @@
 # Manual del usuario de Músicos MX
 
-**Versión 1.0.0 · Estación de trabajo de audio digital libre con inteligencia artificial**
+**Versión 1.0.1 · Estación de trabajo de audio digital libre con inteligencia artificial**
 
 Desarrollador: **Santiago Miguel** · Tel. 744 354 8848 · chago2850@gmail.com
 Licencia: **GNU GPL versión 3 o posterior**
@@ -70,28 +70,28 @@ Para la transcripción de voz se necesita Internet **solo la primera vez** (desc
 Descarga el instalador de tu sistema desde la sección **Releases** del repositorio `Musicos-MX` en GitHub.
 
 ### 2.1 Windows
-1. Ejecuta `Musicos-MX-Setup-1.0.0.exe`.
+1. Ejecuta `Musicos-MX-Setup-1.0.1.exe`.
 2. Elige la carpeta de instalación (o deja la predeterminada) y pulsa **Instalar**.
 3. Se crean accesos directos en el escritorio y en el menú Inicio.
 4. Si Windows SmartScreen muestra un aviso (“Windows protegió su PC”), pulsa **Más información › Ejecutar de todas formas**: el aviso aparece porque el instalador no está firmado con un certificado comercial.
 
-También existe una versión **portable** (`Musicos-MX-1.0.0-portable.exe`) que no requiere instalación.
+También existe una versión **portable** (`Musicos-MX-1.0.1-portable.exe`) que no requiere instalación.
 
 ### 2.2 macOS
-1. Abre `Musicos-MX-1.0.0-mac-<arquitectura>.dmg` (arm64 para Apple Silicon M1/M2/M3/M4/M5, x64 para Intel) o descomprime el `.zip`.
+1. Abre `Musicos-MX-1.0.1-mac-<arquitectura>.dmg` (arm64 para Apple Silicon M1/M2/M3/M4/M5, x64 para Intel) o descomprime el `.zip`.
 2. Arrastra **Músicos MX** a la carpeta **Aplicaciones**.
-3. La primera vez, haz **clic derecho › Abrir** y confirma (la app no está notarizada por Apple). Si macOS indica que “está dañada”, ejecuta en Terminal: `xattr -cr "/Applications/Músicos MX.app"`.
+3. La primera vez, haz **clic derecho › Abrir** y confirma (la app no está notarizada por Apple). Si macOS indica que “está dañada”, ejecuta en Terminal: `xattr -cr "/Applications/Musicos MX.app"`.
 4. Al grabar por primera vez, autoriza el acceso al **micrófono** en Ajustes del Sistema › Privacidad y seguridad › Micrófono.
 
 ### 2.3 Linux
-- **Debian, Ubuntu, Linux Mint, Pop!_OS** (`.deb`): `sudo apt install ./musicos-mx_1.0.0_amd64.deb`
-- **Fedora, openSUSE, RHEL, Rocky** (`.rpm`): `sudo dnf install ./musicos-mx-1.0.0.x86_64.rpm` (o `sudo zypper install ...`)
-- **Cualquier distribución** (AppImage): `chmod +x Musicos-MX-1.0.0.AppImage && ./Musicos-MX-1.0.0.AppImage`
+- **Debian, Ubuntu, Linux Mint, Pop!_OS** (`.deb`): `sudo apt install ./musicos-mx_1.0.1_amd64.deb`
+- **Fedora, openSUSE, RHEL, Rocky** (`.rpm`): `sudo dnf install ./musicos-mx-1.0.1.x86_64.rpm` (o `sudo zypper install ...`)
+- **Cualquier distribución** (AppImage): `chmod +x Musicos-MX-1.0.1.AppImage && ./Musicos-MX-1.0.1.AppImage`
 
 La aplicación aparece en el menú de aplicaciones dentro de la categoría **Sonido y video**.
 
 ### 2.4 Android
-1. Copia `Musicos-MX-1.0.0.apk` al teléfono o tableta y ábrelo.
+1. Copia `Musicos-MX-1.0.1.apk` al teléfono o tableta y ábrelo.
 2. Si el sistema lo pide, permite **instalar apps de origen desconocido** para tu gestor de archivos o navegador.
 3. Al grabar por primera vez, concede el permiso de **micrófono**.
 4. Los archivos exportados se guardan en la carpeta **Descargas/MusicosMX**.
