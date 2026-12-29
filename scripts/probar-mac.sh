@@ -13,7 +13,7 @@ hdiutil detach "$MNT" -quiet || true
 
 # Electron compara byte a byte la ruta real de sus procesos auxiliares con el nombre de
 # Info.plist: un acento se guarda distinto en cada sitio y la app se cierra al arrancar.
-if find "$DEST/Contents/MacOS" "$DEST/Contents/Frameworks" | LC_ALL=C grep -q '[^ -~]'; then
+if [ -n "$(find "$DEST/Contents/MacOS" "$DEST/Contents/Frameworks" | LC_ALL=C grep '[^ -~]' || true)" ]; then
   echo "AVISO: hay nombres con acentos dentro de $DEST"
 fi
 codesign --verify --deep --strict "$DEST"
@@ -22,15 +22,16 @@ open -n "$DEST" --args --remote-debugging-port=$PORT
 OK=0
 for _ in $(seq 1 30); do
   sleep 2
-  if curl -s "http://127.0.0.1:$PORT/json" | tee "$OUT/paginas.json" | grep -q 'index.html'; then OK=1; break; fi
+  curl -s "http://127.0.0.1:$PORT/json" > "$OUT/paginas.json" || true
+  if grep -q 'index.html' "$OUT/paginas.json"; then OK=1; break; fi
 done
 sleep 10
 screencapture -x "$OUT/$(basename "$DMG" .dmg).png" || true
-VIVOS=$(pgrep -f "$DEST/Contents" | wc -l | tr -d ' ')
+VIVOS=$( (pgrep -f 'M.{1,3}sicos MX.app/Contents' || true) | wc -l | tr -d ' ')
 find ~/Library/Logs/DiagnosticReports -name '*sicos MX*' -newer "$OUT/inicio" -exec cp {} "$OUT/" \; 2>/dev/null || true
 echo "Página cargada: $OK · procesos vivos: $VIVOS"
 cat "$OUT/paginas.json" || true
-pkill -f "$DEST/Contents" || true
+pkill -f 'M.{1,3}sicos MX.app/Contents' || true
 sleep 2
-if [ "$OK" != 1 ] || [ "$VIVOS" -lt 3 ]; then echo "ERROR: la app no se mantiene abierta"; ls "$OUT"; exit 1; fi
+if [ "$OK" != 1 ] || [ "$VIVOS" -lt 3 ]; then echo "ERROR: la app no se mantiene abierta"; ls "$OUT"; grep -h -A4 '"exception"' "$OUT"/*.ips || true; exit 1; fi
 echo "CORRECTO: la app abre y sigue abierta"
