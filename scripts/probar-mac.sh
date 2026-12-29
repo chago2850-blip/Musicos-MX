@@ -18,6 +18,7 @@ if [ -n "$(find "$DEST/Contents/MacOS" "$DEST/Contents/Frameworks" | LC_ALL=C gr
 fi
 codesign --verify --deep --strict "$DEST"
 touch "$OUT/inicio"
+if pgrep -f 'M.{1,3}sicos MX.app/Contents' >/dev/null; then echo "ERROR: ya hay una copia de la app abierta; ciérrala antes"; exit 1; fi
 open -n "$DEST" --args --remote-debugging-port=$PORT
 OK=0
 for _ in $(seq 1 30); do
@@ -31,7 +32,7 @@ VIVOS=$( (pgrep -f 'M.{1,3}sicos MX.app/Contents' || true) | wc -l | tr -d ' ')
 find ~/Library/Logs/DiagnosticReports -name '*sicos MX*' -newer "$OUT/inicio" -exec cp {} "$OUT/" \; 2>/dev/null || true
 echo "Página cargada: $OK · procesos vivos: $VIVOS"
 cat "$OUT/paginas.json" || true
-pkill -f 'M.{1,3}sicos MX.app/Contents' || true
+pkill -9 -f 'M.{1,3}sicos MX.app/Contents' || true
 sleep 2
 if [ "$OK" != 1 ] || [ "$VIVOS" -lt 3 ]; then echo "ERROR: la app no se mantiene abierta"; ls "$OUT"; grep -h -A4 '"exception"' "$OUT"/*.ips || true; exit 1; fi
 echo "CORRECTO: la app abre y sigue abierta"
