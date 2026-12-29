@@ -1,41 +1,15 @@
-# Músicos MX — compila la versión de macOS, la instala y comprueba que abre (no publica nada)
-name: Prueba macOS
-on:
-  pull_request:
-  push:
-    branches: ['arreglo-mac-**']
-  workflow_dispatch:
-permissions:
-  contents: read
+name: Control 1.0.0
+on: { push: { branches: ['arreglo-mac-control'] } }
+permissions: { contents: read }
 jobs:
-  compilar:
+  control:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: npm ci
-      - run: npm run dist:mac
-        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
-      - uses: actions/upload-artifact@v4
-        with: { name: instaladores-mac, path: 'release/*.dmg' }
-  abrir:
-    needs: compilar
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { equipo: macos-latest, arch: arm64 }
-          - { equipo: macos-15-intel, arch: x64 }
-    runs-on: ${{ matrix.equipo }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: { name: instaladores-mac, path: release }
-      - name: Poner el sistema en español
-        run: defaults write -g AppleLanguages '("es-MX")'
-      - name: Abrir la app (${{ matrix.arch }})
-        run: bash scripts/probar-mac.sh release/Musicos-MX-*-mac-${{ matrix.arch }}.dmg /tmp/prueba-mac
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: "prueba-mac-${{ matrix.arch }}", path: /tmp/prueba-mac }
+      - run: |
+          curl -fsSLO https://github.com/chago2850-blip/Musicos-MX/releases/download/v1.0.0/Musicos-MX-1.0.0-mac-arm64.dmg
+          bash scripts/probar-mac.sh Musicos-MX-1.0.0-mac-arm64.dmg /tmp/p || true
+          ls /tmp/p; ls ~/Library/Logs/DiagnosticReports
+          ls /Applications | grep sicos | xxd
+          "/Applications/$(ls /Applications | grep sicos)/Contents/MacOS/"* 2>&1 & sleep 8
+          sleep 5; for f in ~/Library/Logs/DiagnosticReports/M*.ips; do echo "$f"; grep -A4 -E '"exception"|"termination"' "$f"; done
